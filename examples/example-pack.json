@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "example-pack",
+  "target": "SPY",
+  "zwindow": 252,
+  "trials": 2,
+  "signals": [
+    {
+      "id": "spy_ma_gap",
+      "name": "SPY 50d MA Gap",
+      "family": "price",
+      "sign": 1,
+      "expr": {
+        "op": "zscore",
+        "win": 60,
+        "x": {
+          "op": "sub",
+          "a": {
+            "op": "ratio",
+            "a": { "ref": "SPY", "field": "close" },
+            "b": {
+              "op": "sma",
+              "win": 50,
+              "x": { "ref": "SPY", "field": "close" }
+            }
+          },
+          "b": { "op": "const", "v": 1.0 }
+        }
+      },
+      "rule": {
+        "type": "linear",
+        "cap": 2.0
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "dgs10_zscore",
+      "name": "10Y Treasury Yield Z-Score",
+      "family": "rates",
+      "sign": -1,
+      "expr": {
+        "op": "zscore",
+        "win": 60,
+        "x": { "ref": "fred_DGS10" }
+      },
+      "rule": {
+        "type": "linear",
+        "cap": 2.0
+      },
+      "weight": 1.0
+    }
+  ]
+}

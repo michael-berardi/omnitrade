@@ -1,0 +1,29 @@
+# Example OmniTrade ingest sources. Copy to your own private file and pass it with
+# --sources-file (or OMNITRADE_SOURCES). Keep your real research universe out of version control.
+sources = ["yahoo", "fred", "calendar"]
+
+[yahoo]
+# Yahoo Finance chart API symbols (adjusted daily OHLCV)
+symbols = ["QQQ", "SPY", "TLT"]
+
+[wiki]
+# [series_id, en.wikipedia article title]; daily pageviews, lag 1 business day
+articles = [["wiki_Stock_market", "Stock_market"]]
+
+[finra]
+# FINRA Reg SHO daily short-sale volume ratio; the first symbol also gets a short-exempt series
+symbols = ["SPY"]
+
+[fred]
+# [FRED id, name, publication lag in business days]
+series = [
+  ["DGS10", "10-Year Treasury Constant Maturity Rate", 1],
+]
+
+[cboe]
+# [series_id, name, CSV url, value column]
+files = []
+
+[blockchain]
+# [series_id, name, blockchain.info chart slug]
+charts = []

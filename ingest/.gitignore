@@ -1,0 +1,4 @@
+sources.private.toml
+*.private.*
+.venv/
+__pycache__/

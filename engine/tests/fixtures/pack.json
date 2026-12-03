@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "name": "fixture-pack",
+  "target": "IDX",
+  "zwindow": 20,
+  "trials": 3,
+  "signals": [
+    {
+      "id": "sig_a_z",
+      "name": "Signal A Z-Score",
+      "family": "group_a",
+      "sign": 1,
+      "expr": {
+        "op": "zscore",
+        "win": 20,
+        "x": {
+          "op": "log",
+          "x": {
+            "ref": "sig_a"
+          }
+        }
+      },
+      "rule": {
+        "type": "linear",
+        "cap": 2.0
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "sig_b_thresh",
+      "name": "Signal B Threshold",
+      "family": "group_b",
+      "sign": -1,
+      "expr": {
+        "op": "zscore",
+        "win": 20,
+        "x": {
+          "ref": "sig_b"
+        }
+      },
+      "rule": {
+        "type": "threshold",
+        "enter": 0.5,
+        "exit": 0.0,
+        "short": true
+      },
+      "weight": 0.8
+    },
+    {
+      "id": "idx_mom_q",
+      "name": "Index momentum quantile",
+      "family": "price",
+      "sign": 1,
+      "expr": {
+        "op": "pct",
+        "n": 5,
+        "x": {
+          "ref": "IDX",
+          "field": "close"
+        }
+      },
+      "rule": {
+        "type": "quantile",
+        "win": 30,
+        "hi": 0.7,
+        "lo": 0.3,
+        "short": false
+      },
+      "weight": 0.5
+    }
+  ]
+}

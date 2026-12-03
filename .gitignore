@@ -1,0 +1,16 @@
+build/
+node_modules/
+web/dist/
+data/
+packs/
+vault/
+research/
+*.pqs
+*.pqv
+*.private.*
+*.decrypted.json
+.DS_Store
+build-*/
+.venv/
+__pycache__/
+*.log

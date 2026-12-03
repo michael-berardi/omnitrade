@@ -1,0 +1,12 @@
+{
+  "sig_a": {
+    "name": "Synthetic series A",
+    "source": "fixture",
+    "lag": 1
+  },
+  "sig_b": {
+    "name": "Synthetic series B",
+    "source": "fixture",
+    "lag": 2
+  }
+}
