@@ -1434,3 +1434,8 @@ int run_update_command(const std::vector<std::string>& args,
 }
 
 } // namespace pq::update
+
+namespace pq::update {
+// Layout probe used by the ODR regression test: size of httplib::Request as seen by this translation unit.
+std::size_t httplib_request_size_update_tu() { return sizeof(httplib::Request); }
+}  // namespace pq::update

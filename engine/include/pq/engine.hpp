@@ -9,7 +9,7 @@
 
 namespace pq {
 
-constexpr const char* PQ_VERSION = "0.2.0";
+constexpr const char* PQ_VERSION = "0.2.1";
 constexpr double PQ_NAN = std::numeric_limits<double>::quiet_NaN();
 
 class PackError : public std::runtime_error {

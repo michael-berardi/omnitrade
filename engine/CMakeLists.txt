@@ -41,10 +41,10 @@ target_link_libraries(pq_engine
 )
 
 if(OpenSSL_FOUND)
-    set_source_files_properties(src/update.cpp PROPERTIES
-        COMPILE_DEFINITIONS "CPPHTTPLIB_OPENSSL_SUPPORT"
-    )
-    target_link_libraries(pq_engine PRIVATE OpenSSL::SSL OpenSSL::Crypto)
+    # httplib's class layouts change with CPPHTTPLIB_OPENSSL_SUPPORT. Every translation unit that includes httplib.h
+    # (engine, CLI, desktop app, tests) must see the same definition, or the linker mixes two layouts (ODR crash).
+    target_compile_definitions(pq_engine PUBLIC CPPHTTPLIB_OPENSSL_SUPPORT)
+    target_link_libraries(pq_engine PUBLIC OpenSSL::SSL OpenSSL::Crypto)
 endif()
 
 if(WIN32)

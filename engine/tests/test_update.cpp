@@ -365,7 +365,17 @@ void test_notice_notes_log_and_pkgmgr() {
 
 } // namespace
 
+namespace pq::update {
+std::size_t httplib_request_size_update_tu();
+std::size_t httplib_request_size_api_tu();
+}
+
 int main() {
+    // Regression (0.2.0 segfault): all TUs must agree on httplib layouts (CPPHTTPLIB_OPENSSL_SUPPORT set everywhere).
+    if (pq::update::httplib_request_size_update_tu() != pq::update::httplib_request_size_api_tu()) {
+        std::cerr << "FAIL: httplib::Request layout differs between translation units (ODR violation)\n";
+        return 1;
+    }
     pq::init_crypto();
     test_semver_parse_and_compare();
     test_github_release_json_and_assets();

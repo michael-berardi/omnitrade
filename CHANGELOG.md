@@ -2,6 +2,12 @@
 
 All notable changes to OmniTrade are documented in this file.
 
+## [0.2.1] - 2026-12-03
+
+### Fixed
+- `omnitrade update` and the background update check crashed (segmentation fault) because the HTTPS client was built
+  with two different layouts in one binary. All parts now share one build setting, and a test fails if they diverge.
+
 ## [0.2.0] - 2026-12-03
 
 First public release.

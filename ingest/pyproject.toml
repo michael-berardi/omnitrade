@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "omnitrade-ingest"
-version = "0.2.0"
+version = "0.2.1"
 description = "Open-source public market and alternative data ingester for OmniTrade"
 readme = "README.md"
 license = { text = "Apache-2.0" }

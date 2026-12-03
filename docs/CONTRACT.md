@@ -81,7 +81,7 @@ omnitrade bench    (timing: backtests/sec on the loaded pack)
 ```
 
 ## 5. HTTP API (127.0.0.1 only, JSON)
-- `GET  /api/health` -> `{"ok":true,"version":"0.2.0"}`
+- `GET  /api/health` -> `{"ok":true,"version":"0.2.1"}`
 - `GET  /api/meta` -> `{"target":"SPY","first":"2024-12-02","last":"2026-12-02","pack":"name","signals":[{id,name,family,weight,sign}]}`
   (pack *definitions* — expr trees — are never sent over HTTP.)
 - `POST /api/scan` `{from,to,cost_bps}` -> `{"rows":[SignalStats...]}`

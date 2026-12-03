@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(omnitrade VERSION 0.2.0 LANGUAGES CXX)
+project(omnitrade VERSION 0.2.1 LANGUAGES CXX)
 
 # Release builds: link libsodium and OpenSSL statically so binaries run without a package manager.
 option(PQ_STATIC_DEPS "Link libsodium and OpenSSL statically" OFF)

@@ -462,7 +462,7 @@ void test_fixture_and_inprocess_api() {
 
     auto health = nlohmann::json::parse(pq::handle_api("GET", "/api/health", ""));
     CHECK(health["ok"] == true);
-    CHECK(health["version"] == "0.2.0");
+    CHECK(health["version"] == "0.2.1");
 
     std::string meta_str = pq::handle_api("GET", "/api/meta", "");
     // CRITICAL: expr definitions must NEVER be leaked over API

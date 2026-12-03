@@ -580,3 +580,7 @@ int serve_http(const Dataset& ds, const Pack& pack, const EvaluatedPack& eval,
 }
 
 } // namespace pq
+
+namespace pq::update {
+std::size_t httplib_request_size_api_tu() { return sizeof(httplib::Request); }
+}  // namespace pq::update
