@@ -1,6 +1,13 @@
 # OmniTrade
 
-A local, fast, private quantitative research platform: bring your own signals, with packs and profiles encrypted at rest.
+[![Latest release](https://img.shields.io/github/v/release/michael-berardi/omnitrade?style=flat-square&label=release)](https://github.com/michael-berardi/omnitrade/releases/latest)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
+[![C++](https://img.shields.io/badge/engine-C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white)](#architecture)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-555?style=flat-square)](#building)
+
+**Bring your own encrypted signals — a local, private C++ quant research platform with web UI and desktop app.**
+
+[Quick Start](#quick-start) · [Architecture](#architecture) · [Building](#building) · [Privacy](#privacy) · [Honest Limits](#honest-limits)
 
 OmniTrade ships the research engine, CLI, web UI, native desktop app, and data ingester without any built-in trading strategies. Your signal definitions stay in encrypted `.pqs` packs on your own machine.
 
@@ -60,6 +67,8 @@ You can also run scans, backtests, the trade book, learning and benchmarks direc
 - **`ingest/`**: Python data ingester (`omnitrade-ingest`) writing adjusted daily OHLCV CSVs (`data/prices/`) and external series CSVs with publication lags (`data/series/`).
 - **`docs/`**: Component contract ([`docs/CONTRACT.md`](docs/CONTRACT.md)) and signal-writing guide ([`docs/WRITING_SIGNALS.md`](docs/WRITING_SIGNALS.md)).
 - **`examples/`**: Minimal generic example pack and walkthrough ([`examples/README.md`](examples/README.md)).
+
+If OmniTrade is useful in your private research workflow, starring the repo helps other independent researchers find it. Rough edges → [open an issue](https://github.com/michael-berardi/omnitrade/issues).
 
 ## Building
 
@@ -125,3 +134,9 @@ OmniTrade makes network requests only for the data fetches you configure with `o
 ## License
 
 Apache License 2.0. Copyright 2026 [Pareto Cybernetics](https://paretocybernetics.com). Author: Michael Berardi. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+
+---
+
+**More from Pareto Cybernetics** [Carapace](https://github.com/michael-berardi/carapace) (shared Rust app core) · [ParetoBench](https://github.com/michael-berardi/paretobench) (reproducible benchmarks) · [Retex](https://github.com/michael-berardi/retex) (local Markdown vaults) · [All projects →](https://github.com/michael-berardi)
+
+Part of [Pareto Cybernetics](https://paretocybernetics.com/projects/omnitrade/): free, private, open-source software.
