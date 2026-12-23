@@ -4,6 +4,8 @@ OmniTrade tests trading ideas on past market data, privately, on your own comput
 
 [Website](https://paretocybernetics.com/projects/omnitrade/) · [Guide](docs/guide.md) · [Writing signals](docs/WRITING_SIGNALS.md) · [Releases](https://github.com/michael-berardi/omnitrade/releases) · [Changelog](CHANGELOG.md)
 
+Many trading ideas look good until you count the costs, or try them on data they were not made for. It is better to find that out before you risk money.
+
 You write down a rule for when to buy or sell, called a signal. OmniTrade shows how it would have done, how sure that result is, and how much money you could put in before trading costs eat the gain. It comes with no strategies of its own.
 
 It is a research tool, not financial advice. It does not connect to a broker or place trades.
