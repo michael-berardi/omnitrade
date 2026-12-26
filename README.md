@@ -1,18 +1,21 @@
 # OmniTrade
 
-OmniTrade tests trading ideas on past market data, privately, on your own computer.
+Would your trading strategy still work after costs? Backtest it privately and estimate how much capital it can handle before its edge disappears.
+
+**See estimated net edge after costs, a 90% interval, break-even capacity and suggested position size for each trade idea.**
 
 [Website](https://paretocybernetics.com/projects/omnitrade/) · [Guide](docs/guide.md) · [Writing signals](docs/WRITING_SIGNALS.md) · [Releases](https://github.com/michael-berardi/omnitrade/releases) · [Changelog](CHANGELOG.md)
 
-Many trading ideas look good until you count the costs, or try them on data they were not made for. It is better to find that out before you risk money.
+## Why OmniTrade
 
-You write down a rule for when to buy or sell, called a signal. OmniTrade shows how it would have done, how sure that result is, and how much money you could put in before trading costs eat the gain. It comes with no strategies of its own.
-
-It is a research tool, not financial advice. It does not connect to a broker or place trades.
+- **A good backtest has to survive more than a chart.** Test on data the idea was not tuned on, and see a Sharpe ratio adjusted for how many variations you tried.
+- **Costs and size are part of the answer.** A square-root market-impact model estimates where trading costs eat the gain.
+- **Your strategies stay yours.** Keep signals in passphrase-encrypted packs on your machine, with no account and no upload.
+- **Weak signals step aside.** Walk-forward learning pauses signals whose evidence fades and brings them back when it returns.
 
 ## Install
 
-These steps are for a Mac with [Homebrew](https://brew.sh), Node.js and [uv](https://docs.astral.sh/uv/). There are separate steps for [Linux and Windows](docs/guide.md#building).
+The [latest release](https://github.com/michael-berardi/omnitrade/releases/latest) has a ready-made Mac app and command-line tool for Apple silicon. To build from source on a Mac, you need [Homebrew](https://brew.sh), Node.js and [uv](https://docs.astral.sh/uv/). There are separate steps for [Linux and Windows](docs/guide.md#building).
 
 ```sh
 git clone https://github.com/michael-berardi/omnitrade.git
@@ -22,8 +25,6 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
 (cd web && npm install && npm run build)
 ```
-
-A ready-made Mac app is on the [releases page](https://github.com/michael-berardi/omnitrade/releases/latest).
 
 ## First use
 
@@ -36,26 +37,27 @@ mkdir -p packs
 ./build/engine/omnitrade serve --data data --pack packs/example-pack.pqs --web web/dist
 ```
 
-Then go to `http://127.0.0.1:8787`. You can also run tests [from the command line](docs/guide.md#quick-start).
+Then go to `http://127.0.0.1:8787` to see today's calls and backtests for the example signals. You can also run them [from the command line](docs/guide.md#quick-start).
 
-## What it shows
+## What you can do
 
-- **Today:** what your signals say for the newest prices you downloaded.
-- **Trades:** each idea with its confidence, how much it could carry and the best size.
-- **Backtest:** how an idea would have done, including on data it was not tuned on.
-- **Learning:** which signals have earned more weight.
-- **Correlation:** which signals tend to move together.
+- **See today's call** for each signal and the combined view, on the newest prices you downloaded.
+- **Size a trade idea** from its confidence, evidence and capacity, at your portfolio size.
+- **Backtest** with transaction costs and a split between tuning data and fresh data.
+- **Find duplicates:** see which signals move together before you count them twice.
+- **Bring your own data** from the price and series sources you list.
 
-## Good to know
+## Compatibility and limitations
 
-- A good result on past data can be luck, and it does not tell you what will happen next.
-- Encrypting makes a copy. The file you wrote your signals in stays readable, so keep it somewhere private.
-- The amount an idea can carry is an estimate from daily prices. Real trades will differ.
+- A research tool, not financial advice. It does not connect to a broker or place trades.
+- No strategies come bundled. The example signals only show how the parts fit.
+- Capacity and best size are estimates from daily prices, and past results do not predict future ones.
+- Encrypting makes a copy. The file you wrote your signals in stays readable, so keep it private.
 
 ## Privacy
 
 - No telemetry and no account. Your data and signals stay on your computer.
-- OmniTrade downloads only the market data you ask for, and makes at most one anonymous update check a day. Set `OMNITRADE_NO_UPDATE_CHECK=1` to turn that off.
+- OmniTrade downloads only the market data you ask for, and checks for updates at most once a day. Set `OMNITRADE_NO_UPDATE_CHECK=1` to turn that off.
 - [PRIVACY.md](PRIVACY.md) lists what is stored and how to remove it.
 
 ## License
