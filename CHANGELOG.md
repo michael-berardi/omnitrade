@@ -2,6 +2,12 @@
 
 All notable changes to OmniTrade are documented in this file.
 
+## 0.2.2 (2026-12-28)
+
+### Changed
+- Renamed the macOS (Apple Silicon) CLI release asset from `omnitrade-darwin-arm64` to `omnitrade-macos-arm64` (keeping legacy `darwin` token matching in the updater for older releases).
+- Clarified macOS (Apple Silicon) labels across documentation and copy.
+
 ## [0.2.1] - 2026-12-03
 
 ### Fixed
