@@ -15,7 +15,7 @@ Would your trading strategy still work after costs? Backtest it privately and es
 
 ## Install
 
-The [latest release](https://github.com/michael-berardi/omnitrade/releases/latest) has a ready-made Mac app and command-line tool for Apple silicon. To build from source on a Mac, you need [Homebrew](https://brew.sh), Node.js and [uv](https://docs.astral.sh/uv/). There are separate steps for [Linux and Windows](docs/guide.md#building).
+The [latest release](https://github.com/michael-berardi/omnitrade/releases/latest) has a ready-made desktop app and command-line tool for macOS (Apple Silicon). To build from source on macOS, you need [Homebrew](https://brew.sh), Node.js and [uv](https://docs.astral.sh/uv/). There are separate steps for [Linux and Windows](docs/guide.md#building).
 
 ```sh
 git clone https://github.com/michael-berardi/omnitrade.git

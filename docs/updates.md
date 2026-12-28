@@ -23,7 +23,7 @@ Only stable semantic versions (`x.y.z`) strictly newer than the running version 
   turn on automatic updates: omnitrade update --auto on · skip: omnitrade update --skip
   ```
 - **Commands:**
-  - `omnitrade update` — shows release notes, verifies the platform binary against `SHA256SUMS`, atomically swaps the binary (keeping one rollback copy), and optionally offers to enable automatic updates. If installed via a package manager (such as Homebrew), prints the package manager upgrade command instead of overwriting managed files.
+  - `omnitrade update` — shows release notes, verifies the platform binary (such as `omnitrade-macos-arm64` on macOS (Apple Silicon)) against `SHA256SUMS`, atomically swaps the binary (keeping one rollback copy), and optionally offers to enable automatic updates. If installed via a package manager (such as Homebrew), prints the package manager upgrade command instead of overwriting managed files.
   - `omnitrade update --check` — checks now without installing (exit `0` up to date, `10` update available, `1` check failed with cause).
   - `omnitrade update --skip` — hides notices for the latest version until a newer release is published.
   - `omnitrade update --auto on|off|status` — enables, disables, or inspects automatic background updates (`--auto off` removes stored update state).
@@ -40,7 +40,7 @@ Only stable semantic versions (`x.y.z`) strictly newer than the running version 
   - **Check for updates automatically** (on by default)
   - **Install updates automatically** (off by default)
   - Current version and **Check Now** button
-- **macOS installation:** Downloads `OmniTrade-<version>-macos-arm64.zip` (signed and notarized `.app` bundle) into a temporary directory, verifies its SHA-256 digest against the release's `SHA256SUMS`, extracts the bundle, verifies its signature with `codesign --verify --deep --strict`, and atomically replaces the running `.app` bundle while keeping one `OmniTrade.app.previous` copy. Temporary directories are always removed on both success and failure. When you click **Install Update**, the app swaps and relaunches immediately; when automatic updates are enabled, the verified update is staged in the background and applied on quit so running work is never interrupted.
+- **macOS (Apple Silicon) installation:** Downloads `OmniTrade-<version>-macos-arm64.zip` (signed and notarized `.app` bundle) into a temporary directory, verifies its SHA-256 digest against the release's `SHA256SUMS`, extracts the bundle, verifies its signature with `codesign --verify --deep --strict`, and atomically replaces the running `.app` bundle while keeping one `OmniTrade.app.previous` copy. Temporary directories are always removed on both success and failure. When you click **Install Update**, the app swaps and relaunches immediately; when automatic updates are enabled, the verified update is staged in the background and applied on quit so running work is never interrupted.
 - **Windows and Linux installation:** Clicking **Install Update** opens the GitHub release page in your default browser so you can download the signed installer or archive for your system.
 
 ## Rollback & Cleanup

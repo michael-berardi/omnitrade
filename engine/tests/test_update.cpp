@@ -97,7 +97,7 @@ void test_github_release_json_and_assets() {
         "html_url": "https://github.com/michael-berardi/omnitrade/releases/tag/v0.3.0",
         "body": "Line 1\nLine 2\nLine 3",
         "assets": [
-            {"name": "omnitrade-darwin-arm64", "browser_download_url": "https://example.invalid/darwin-arm64"},
+            {"name": "omnitrade-macos-arm64", "browser_download_url": "https://example.invalid/macos-arm64"},
             {"name": "omnitrade-linux-x86_64", "browser_download_url": "https://example.invalid/linux-x86_64"},
             {"name": "omnitrade-windows-x86_64.exe", "browser_download_url": "https://example.invalid/win-x64.exe"},
             {"name": "SHA256SUMS", "browser_download_url": "https://example.invalid/SHA256SUMS"}
@@ -111,8 +111,15 @@ void test_github_release_json_and_assets() {
     CHECK(!rel->draft && !rel->prerelease);
     CHECK(rel->assets.size() == 4);
 
-    auto mac_asset = upd::select_platform_asset(rel->assets, "darwin", "arm64");
-    CHECK(mac_asset.has_value() && mac_asset->name == "omnitrade-darwin-arm64");
+    auto mac_asset = upd::select_platform_asset(rel->assets, "macos", "arm64");
+    CHECK(mac_asset.has_value() && mac_asset->name == "omnitrade-macos-arm64");
+
+    // Backward compatibility: legacy `darwin` asset names still resolve on macOS.
+    std::vector<upd::ReleaseAsset> legacy_assets = {
+        {"omnitrade-darwin-arm64", "https://example.invalid/darwin-arm64"},
+    };
+    auto legacy_mac = upd::select_platform_asset(legacy_assets, "macos", "arm64");
+    CHECK(legacy_mac.has_value() && legacy_mac->name == "omnitrade-darwin-arm64");
 
     auto lin_asset = upd::select_platform_asset(rel->assets, "linux", "x86_64");
     CHECK(lin_asset.has_value() && lin_asset->name == "omnitrade-linux-x86_64");
@@ -276,19 +283,19 @@ void test_sha256sums_parse_and_verify() {
     CHECK(abc_hash == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
 
     TempDir tmp("sha256");
-    fs::path bin_path = tmp.path / "omnitrade-darwin-arm64";
+    fs::path bin_path = tmp.path / "omnitrade-macos-arm64";
     write_file_str(bin_path, "abc");
 
     const std::string sums =
         "# release checksums\n"
         "0000000000000000000000000000000000000000000000000000000000000000  omnitrade-linux-x86_64\n"
-        "BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD *./omnitrade-darwin-arm64\n";
+        "BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD *./omnitrade-macos-arm64\n";
 
-    auto parsed = upd::parse_sha256sums_for_asset(sums, "omnitrade-darwin-arm64");
+    auto parsed = upd::parse_sha256sums_for_asset(sums, "omnitrade-macos-arm64");
     CHECK(parsed.has_value() && *parsed == abc_hash);
 
     std::string err;
-    CHECK(upd::verify_file_sha256(bin_path, sums, "omnitrade-darwin-arm64", &err));
+    CHECK(upd::verify_file_sha256(bin_path, sums, "omnitrade-macos-arm64", &err));
 
     // Missing entry refuses
     err.clear();
@@ -298,7 +305,7 @@ void test_sha256sums_parse_and_verify() {
     // Tampered file refuses
     write_file_str(bin_path, "abd");
     err.clear();
-    CHECK(!upd::verify_file_sha256(bin_path, sums, "omnitrade-darwin-arm64", &err));
+    CHECK(!upd::verify_file_sha256(bin_path, sums, "omnitrade-macos-arm64", &err));
     CHECK(err.find("mismatch") != std::string::npos);
 }
 

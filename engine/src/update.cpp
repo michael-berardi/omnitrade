@@ -625,7 +625,7 @@ std::optional<ReleaseInfo> parse_github_release_json(const std::string& body, st
 
 std::string current_platform_os() {
 #if defined(__APPLE__)
-    return "darwin";
+    return "macos";
 #elif defined(_WIN32)
     return "windows";
 #else
@@ -647,8 +647,10 @@ std::optional<ReleaseAsset> select_platform_asset(const std::vector<ReleaseAsset
                                                   const std::string& os,
                                                   const std::string& arch) {
     std::vector<std::string> os_tokens;
-    if (os == "darwin") {
-        os_tokens = {"darwin", "macos", "osx"};
+    if (os == "macos" || os == "darwin") {
+        // Canonical macOS CLI asset is `omnitrade-macos-<arch>`; keep `darwin` and
+        // `osx` as backward-compatible tokens so older releases still resolve.
+        os_tokens = {"macos", "darwin", "osx"};
     } else if (os == "windows") {
         os_tokens = {"windows", "win"};
     } else {

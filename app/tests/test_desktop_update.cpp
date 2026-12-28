@@ -50,7 +50,7 @@ std::string read_file(const fs::path& p) {
 
 void test_asset_selection() {
     std::vector<pq::update::ReleaseAsset> assets = {
-        {"omnitrade-0.3.0-darwin-arm64", "https://example.invalid/cli"},
+        {"omnitrade-0.3.0-macos-arm64", "https://example.invalid/cli"},
         {"OmniTrade-0.3.0-macos-arm64.zip", "https://example.invalid/app-arm64.zip"},
         {"OmniTrade-0.3.0-macos-x86_64.zip", "https://example.invalid/app-x64.zip"},
         {"SHA256SUMS", "https://example.invalid/SHA256SUMS"},
